@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquidation Reversal Lab — Infrastructure & Execution Readiness</title>
+<style>
+:root{--bg:#07111c;--p:#0b1824;--p2:#102130;--t:#edf5f3;--m:#9aafb2;--l:rgba(220,241,236,.14);--a:#72d5a1;--y:#ffd166;--r:#ff7b7b;--max:1180px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,rgba(114,213,161,.11),transparent 28%),var(--bg);color:var(--t);font:15px/1.6 system-ui,Segoe UI,sans-serif}.w{max-width:var(--max);margin:auto;padding:0 28px}
+nav{position:sticky;top:0;background:#07111cf2;border-bottom:1px solid var(--l);z-index:5}.nav{display:flex;gap:20px;align-items:center;min-height:64px}.nav a{text-decoration:none;color:var(--m)}
+header,section{padding:64px 0;border-bottom:1px solid var(--l)}h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.05em;margin:12px 0 20px}h2{font-size:34px;letter-spacing:-.03em}.lead{font-size:19px;color:var(--m);max-width:860px}
+.ey{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--a);font-weight:800}.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--l);border-radius:14px;padding:18px}.big{font-size:34px;font-weight:900}.green{color:var(--a)}.amber{color:var(--y)}.red{color:var(--r)}.muted{color:var(--m)}
+ul{padding-left:20px}.call{border-left:4px solid var(--a);background:#72d5a112;padding:15px 17px;margin:18px 0}.warn{border-left-color:var(--y);background:#ffd16612}.risk{border-left-color:var(--r);background:#ff7b7b12}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.step{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:14px;min-height:120px}.step b{display:block;margin-bottom:6px}.step span{font-size:12px;color:var(--m)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top}th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--m)}
+footer{padding:30px 0 48px;color:var(--m);font-size:12px}
+@media(max-width:900px){.g3,.g4,.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="w nav"><b>Liquidation Reversal Lab</b><a href="#infra">Infrastructure</a><a href="#exec">Execution</a><a href="#demo">Paper / Demo</a><a href="#security">Security</a></div></nav>
+
+<header><div class="w">
+<div class="ey">Infrastructure & execution readiness · 30 Aug 2026</div>
+<h1>Asia-first market data. Multi-cloud trial readiness. Execution systems prepared.</h1>
+<p class="lead">AWS remains the primary collection environment in Singapore. An Alibaba Cloud trial is pending for additional Asian-region testing. The execution architecture is prepared for controlled paper/demo calibration behind fail-closed safety gates. Live-capital trading is not asserted here.</p>
+<div class="grid g4">
+<div class="card"><div class="muted">Primary cloud</div><div class="big">AWS</div><div>Singapore</div></div>
+<div class="card"><div class="muted">Secondary cloud</div><div class="big amber">Alibaba</div><div>Trial pending</div></div>
+<div class="card"><div class="muted">Execution</div><div class="big green">Prepared</div><div>Paper / Demo</div></div>
+<div class="card"><div class="muted">Live capital</div><div class="big red">Disabled</div><div>Separate authorization required</div></div>
+</div>
+</div></header>
+
+<section id="infra"><div class="w">
+<div class="ey">Cloud infrastructure</div><h2>AWS primary. Alibaba trial as a second Asian path.</h2>
+<div class="grid g3">
+<div class="card"><h3>AWS Collector — Primary</h3><ul><li>Singapore placement near major exchange gateways</li><li>Public market-data collection</li><li>No trading authority on collector tier</li><li>Provisioning workflow referenced by <code>deploy/aws-provision.sh</code></li></ul></div>
+<div class="card"><h3>Alibaba Cloud — Trial Pending</h3><ul><li>Prepared for Singapore / Hong Kong regional testing</li><li>Latency and redundancy evaluation</li><li>Bootstrap approach referenced by <code>deploy/cloud-init.yaml</code></li><li>Not represented as live production capacity yet</li></ul></div>
+<div class="card"><h3>Zero-trust boundary</h3><ul><li>Collectors should hold no exchange credentials</li><li>Data collection remains separate from order routing</li><li>A collector compromise should not equal trading authority</li></ul></div>
+</div>
+<div class="call warn"><b>Alibaba status:</b> trial pending. The platform is prepared to evaluate a second Asian cloud, but the trial node is not presented as active until it actually is.</div>
+</div></section>
+
+<section id="exec"><div class="w">
+<div class="ey">Execution architecture</div><h2>Direct event-to-intent path, with fail-closed risk in the middle.</h2>
+<div class="flow">
+<div class="step"><b>1 · Market event</b><span>Normalized exchange event enters the hot path.</span></div>
+<div class="step"><b>2 · State / features</b><span>Causal state assembled from live data.</span></div>
+<div class="step"><b>3 · Model score</b><span>Research model emits a bounded state.</span></div>
+<div class="step"><b>4 · RiskGate</b><span>Latency, feed health, circuit breakers and kill-switch logic.</span></div>
+<div class="step"><b>5 · OrderIntent</b><span>Fixed-schema intent for paper/demo adapters.</span></div>
+</div>
+<div class="grid g3" style="margin-top:16px">
+<div class="card"><h3>RiskGate</h3><ul><li>Fail-closed operating model</li><li>Circuit breakers</li><li>Latency / feed-health checks</li><li>Emergency kill-switch</li><li>REST reconciliation loops</li></ul></div>
+<div class="card"><h3>OrderIntent</h3><ul><li>Fixed-schema execution intent</li><li>Separates model decision from exchange-specific adapters</li><li>Removes chart-alert hops from the intended execution path</li><li>Supports deterministic replay and audit</li></ul></div>
+<div class="card"><h3>Authority boundary</h3><ul><li>Prepared execution does not equal live authorization</li><li>Paper/demo can validate the path without capital</li><li>Live trading requires a separate evidence and authority gate</li></ul></div>
+</div>
+</div></section>
+
+<section id="demo"><div class="w">
+<div class="ey">Forward testing</div><h2>Paper and demo execution are the bridge from research to capital.</h2>
+<div class="grid g3">
+<div class="card"><h3>Bybit Demo</h3><ul><li>Order lifecycle calibration</li><li>Reconciliation and timing checks</li><li>No production-capital claim</li></ul></div>
+<div class="card"><h3>Live forward observation</h3><ul><li>Real-time research states</li><li>Compare observed outcomes to frozen expectations</li><li>Surface slippage and adverse selection before capital use</li></ul></div>
+<div class="card"><h3>Promotion discipline</h3><ul><li>Infrastructure readiness is not strategy validation</li><li>Evidence must survive costs and prospective testing</li><li>Capital follows evidence, not the reverse</li></ul></div>
+</div>
+</div></section>
+
+<section id="security"><div class="w">
+<div class="ey">Security</div><h2>Data plane and execution plane remain separate.</h2>
+<table><tr><th>Layer</th><th>Collect data</th><th>Hold credentials</th><th>Route orders</th></tr>
+<tr><td>AWS / Alibaba collector</td><td>Yes</td><td>No by design</td><td>No</td></tr>
+<tr><td>Research / features</td><td>Consumes normalized data</td><td>No requirement</td><td>No</td></tr>
+<tr><td>RiskGate / intent</td><td>Consumes state</td><td>Not inherently</td><td>Creates gated intent</td></tr>
+<tr><td>Execution adapter</td><td>Operational data</td><td>Only if separately authorized</td><td>Paper/demo now; live requires separate authorization</td></tr>
+</table>
+<div class="call risk"><b>Important:</b> this page documents infrastructure and execution readiness. It does not claim a validated cost-surviving production strategy, and it does not claim live-capital authority.</div>
+</div></section>
+
+<footer><div class="w">Liquidation Reversal Lab · Infrastructure & execution readiness snapshot · 30 August 2026</div></footer>
+</body>
+</html>
